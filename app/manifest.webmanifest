@@ -1,6 +1,6 @@
 {
   "name": "Livraison Locale Avignon",
-  "short_name": "Livraison Locale",
+  "short_name": "Locale Avignon",
   "description": "Commandez en direct chez vos commerçants du coin, on livre. Test visuel.",
   "lang": "fr",
   "start_url": "./",
@@ -10,6 +10,12 @@
   "background_color": "#f4f7fc",
   "theme_color": "#0057c4",
   "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
@@ -27,12 +33,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }
