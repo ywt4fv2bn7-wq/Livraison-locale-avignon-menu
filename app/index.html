@@ -39,7 +39,7 @@ h2{font-size:19px;margin:22px 2px 10px}
 .qty button.minus{background:#e3ecfd;color:#1457d9}.qty b{min-width:18px;text-align:center}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #d7e4fa;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .in{max-width:520px;margin:0 auto}
-input,select{width:100%;padding:14px;border:2px solid #d7e4fa;border-radius:14px;font-size:16px;margin:6px 0 12px;background:#fff}
+input{width:100%;padding:14px;border:2px solid #d7e4fa;border-radius:14px;font-size:16px;margin:6px 0 12px;background:#fff}
 label{font-weight:700;font-size:14px}
 .line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e0e9f8}
 .total{font-size:19px;font-weight:800}
@@ -100,13 +100,9 @@ ol{padding-left:22px;line-height:1.65}
 <h2>🧺 Votre panier</h2>
 <div class="card" id="cartLines"></div>
 <div class="card">
-<label>Votre adresse de livraison</label>
-<input id="addr" placeholder="Ex : 12 rue des Oliviers, 84130 Le Pontet">
-<label>Votre zone</label>
-<select id="zone" onchange="renderCart()">
-<option value="4.90|20">Zone 1 — livraison 4,90 € · minimum 20 €</option>
-<option value="9.90|35">Zone 2 — livraison 9,90 € · minimum 35 €</option>
-<option value="14.90|50">Zone 3 — livraison 14,90 € · minimum 50 €</option></select>
+<label>Votre adresse complète</label>
+<input id="addr" autocomplete="street-address" oninput="renderCart()" placeholder="Ex : 12 rue des Oliviers, 84130 Le Pontet">
+<p class="small" id="zoneResult" aria-live="polite">📍 Le prix de livraison se calcule tout seul d'après l'adresse.</p>
 <div id="totals"></div>
 <p class="small">Total estimé. Le commerçant confirme le total exact avant préparation.</p>
 </div>
@@ -153,14 +149,53 @@ function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
   window.scrollTo(0,0);
   if(id==="cart") renderCart();
-  if(id==="pay") document.getElementById("payTotal").innerHTML =
-    '<div class="line total"><span>Total estimé</span><span>'+eur(grandTotal())+'</span></div>';
+  if(id==="pay"){const st=addressState();
+    document.getElementById("payTotal").innerHTML = st.complete
+      ? '<div class="line"><span>🚗 Livraison</span><span>'+eur(st.zone.fee)+'</span></div>'+
+        '<div class="line total"><span>Total estimé</span><span>'+eur(grandTotal())+'</span></div>'
+      : '<p>🤔 Adresse à vérifier sur WhatsApp avant paiement.</p>';}
   updateBar(id);
 }
 function cartCount(){let n=0;cart.forEach(q=>n+=q);return n}
 function cartTotal(){let t=0;MENU.forEach(c=>c.items.forEach(i=>t+=(cart.get(i.n)||0)*i.p));return t}
-function zoneParts(){const [f,m]=document.getElementById("zone").value.split("|");return[parseFloat(f),parseFloat(m)]}
-function grandTotal(){return cartTotal()+zoneParts()[0]}
+// Mêmes communes et codes postaux que whatsapp-agent/server.py.
+// Le client ne choisit jamais sa zone : l'adresse complète décide.
+const ZONES={"Zone 1":{fee:4.90,min:20},"Zone 2":{fee:9.90,min:35},"Zone 3":{fee:14.90,min:50}};
+const ZONE_VILLES={
+"Zone 1":["avignon","le pontet","villeneuve les avignon","villeneuve","les angles","morieres les avignon","morieres","sorgues","vedene","saint saturnin les avignon","saint saturnin","st saturnin"],
+"Zone 2":["caumont sur durance","caumont","cavaillon","carpentras","monteux","pernes les fontaines","pernes","l'isle sur la sorgue","isle sur la sorgue","l'isle","chateaurenard","entraigues sur la sorgue","entraigues","entraygues"],
+"Zone 3":["saint remy de provence","saint remy","st remy","eygalieres","maussane les alpilles","maussane","les baux de provence","les baux","arles"]};
+const ZONE_CODES={
+"Zone 1":["84000","84130","30400","30133","84310","84700","84270","84450"],
+"Zone 2":["84510","84300","84200","84170","84210","84800","13160","84320"],
+"Zone 3":["13210","13810","13520","13200"]};
+function normAddr(v){return (v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’]/g,"'").replace(/-/g," ").replace(/\s+/g," ").trim()}
+function detectZone(address){
+  const a=normAddr(address).replace(/\bzone\s*[123]\b/g," ").replace(/\s+/g," ").trim();
+  const codes=a.match(/\b\d{5}\b/g)||[];
+  const zonesCode=[...new Set(codes.flatMap(c=>Object.keys(ZONE_CODES).filter(z=>ZONE_CODES[z].includes(c))))];
+  if(zonesCode.length>1 || (codes.length && !zonesCode.length)) return null;
+  let ville=null, fin=-1;
+  for(const [nom,alias] of Object.entries(ZONE_VILLES)){
+    for(const v of alias){
+      const re=new RegExp("(?<!\\w)"+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?!\\w)","g");
+      for(const m of a.matchAll(re)){ if(m.index+m[0].length>fin){ville=nom;fin=m.index+m[0].length;} }
+    }
+  }
+  if(zonesCode.length && ville && ville!==zonesCode[0]) return null;
+  const nom=zonesCode[0]||ville;
+  return nom ? {name:nom,...ZONES[nom]} : null;
+}
+function addressState(){
+  const addr=document.getElementById("addr").value.trim();
+  const zone=detectZone(addr);
+  const a=normAddr(addr);
+  const postal=a.match(/\b\d{5}\b/);
+  const before=postal ? a.slice(0,postal.index).trim() : "";
+  const complete=!!zone && !!postal && /\d/.test(before) && before.split(/\s+/).filter(Boolean).length>=3;
+  return {addr,zone,complete};
+}
+function grandTotal(){const z=addressState().zone;return cartTotal()+(z?z.fee:0)}
 function updateBar(screen){
   const bar=document.getElementById("bar");
   const showBar = cartCount()>0 && (screen==="menu"||screen==="home");
@@ -198,20 +233,30 @@ function renderCart(){
     d.innerHTML="<span></span><span>"+eur(q*i.p)+"</span>";
     d.firstChild.textContent=q+" × "+i.n; box.appendChild(d);
   }));
-  const [fee,min]=zoneParts(), sub=cartTotal(), miss=Math.max(0,min-sub);
+  const st=addressState(), sub=cartTotal();
+  const zoneEl=document.getElementById("zoneResult");
+  if(!st.addr) zoneEl.textContent="📍 Le prix de livraison se calcule tout seul d'après l'adresse.";
+  else if(!st.zone) zoneEl.textContent="🤔 Adresse hors zone ou pas reconnue. Vérifiez le code postal et la ville, ou demandez sur WhatsApp.";
+  else if(!st.complete) zoneEl.textContent="🚗 Livraison : "+eur(st.zone.fee)+" · finissez l'adresse complète (numéro, rue, code postal, ville).";
+  else zoneEl.textContent="🚗 Livraison : "+eur(st.zone.fee);
+  const miss=st.zone ? Math.max(0,st.zone.min-sub) : 0;
   document.getElementById("totals").innerHTML =
     '<div class="line"><span>Articles</span><span>'+eur(sub)+'</span></div>'+
-    '<div class="line"><span>🚗 Livraison</span><span>'+eur(fee)+'</span></div>'+
-    '<div class="line total"><span>Total estimé</span><span>'+eur(sub+fee)+'</span></div>'+
-    (miss>0 && sub>0 ? '<p class="small">Il manque '+eur(miss)+' pour le minimum de cette zone ('+eur(min)+').</p>' : "");
-  document.getElementById("waBtn").disabled = cartCount()===0;
-  document.getElementById("payBtn").disabled = cartCount()===0;
+    (st.zone
+      ? '<div class="line"><span>🚗 Livraison</span><span>'+eur(st.zone.fee)+'</span></div>'+
+        '<div class="line total"><span>Total estimé</span><span>'+eur(sub+st.zone.fee)+'</span></div>'+
+        (miss>0 && sub>0 ? '<p class="small">Il manque '+eur(miss)+' pour le minimum ('+eur(st.zone.min)+').</p>' : "")
+      : '<div class="line"><span>🚗 Livraison</span><span>à confirmer</span></div>');
+  const waBtn=document.getElementById("waBtn");
+  waBtn.disabled = cartCount()===0 || !st.addr || (!!st.zone && !st.complete);
+  waBtn.textContent = st.addr && !st.zone ? "💬 Vérifier l'adresse sur WhatsApp" : "💬 Commander sur WhatsApp";
+  document.getElementById("payBtn").disabled = cartCount()===0 || !st.complete;
 }
 function orderWhatsApp(){
   const lines=[]; MENU.forEach(c=>c.items.forEach(i=>{const q=cart.get(i.n)||0; if(q) lines.push(q+" x "+i.n);}));
   const addr=document.getElementById("addr").value.trim();
   let msg="Bonjour, je veux commander chez Mister Chick : "+lines.join(", ");
-  if(addr) msg+=". Adresse : "+addr;
+  if(addr) msg+=(detectZone(addr) ? ". Adresse : " : ". Adresse à vérifier : ")+addr;
   window.open("https://wa.me/33754040756?text="+encodeURIComponent(msg),"_blank");
 }
 let step=0;
