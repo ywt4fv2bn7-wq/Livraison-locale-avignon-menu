@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Go Food — livraison locale à Avignon</title>
+<title>GOFOOD — l'argent tourne entre locaux, en mieux et moins cher</title>
 <meta name="theme-color" content="#0057c4">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="https://ui-avatars.com/api/?name=H&amp;size=192&amp;background=0057c4&amp;color=ffffff&amp;bold=true&amp;format=png&amp;v=8" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" sizes="180x180" href="https://ui-avatars.com/api/?name=H&amp;size=180&amp;background=0057c4&amp;color=ffffff&amp;bold=true&amp;format=png&amp;v=8">
+<link rel="icon" href="https://ui-avatars.com/api/?name=H&amp;size=192&amp;background=0057c4&amp;color=ffffff&amp;bold=true&amp;format=png&amp;v=9" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="https://ui-avatars.com/api/?name=H&amp;size=180&amp;background=0057c4&amp;color=ffffff&amp;bold=true&amp;format=png&amp;v=9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Go Food">
+<meta name="apple-mobile-web-app-title" content="GOFOOD">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;background:#f6f7f9;color:#101828}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 170px}
@@ -95,14 +95,14 @@ label{font-weight:900;font-size:14px}
 @media(max-width:390px){.hero h1{font-size:30px}.shopimg{height:158px}.thumb{width:56px;height:56px;font-size:15px}.loc{display:none}}
 </style></head><body>
 <div class="topbar"><div class="in"><img src="icon.svg" alt="">
-<div><b>Go Food</b><small>Livraison locale · Avignon</small></div>
+<div><b>GOFOOD</b><small>L'argent tourne entre locaux</small></div>
 <div class="loc">Avignon et alentours</div></div></div>
 
 <div class="wrap">
 <!-- ACCUEIL -->
 <section id="home" class="screen on">
 <div class="hero">
-<div class="eyebrow">Go Food · le local, sans les plateformes</div>
+<div class="eyebrow">GOFOOD · le local, sans les plateformes</div>
 <h1>Bon à manger, livré par des gens d'ici.</h1>
 <p>Commandez en direct chez vos commerçants, l'argent tourne entre locaux. Commission commerçant visée : <b>12 %</b>, contre environ 30 % sur les grandes plateformes.</p>
 <div class="cta">
@@ -159,7 +159,7 @@ label{font-weight:900;font-size:14px}
 <p class="small center">Vous ne choisissez pas la zone : l'adresse complète décide, automatiquement.</p>
 
 <div class="install" id="installCard">
-<h3>Gardez Go Food sur votre écran d'accueil</h3>
+<h3>Gardez GOFOOD sur votre écran d'accueil</h3>
 <p>Comme une application, sans passer par l'App Store. Sur iPhone, l'option peut être rangée dans « En voir plus », c'est normal.</p>
 <p><button class="btn white" id="installBtn" onclick="installHelp()">Ajouter à l'écran d'accueil</button></p>
 <div class="stepsline" id="installSteps">
@@ -307,7 +307,7 @@ function thumbFor(cat,name){
 }
 async function installHelp(){
   if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone){
-    document.getElementById("installSteps").innerHTML="<b>Déjà installée :</b> vous êtes dans Go Food depuis l'écran d'accueil.";
+    document.getElementById("installSteps").innerHTML="<b>Déjà installée :</b> vous êtes dans GOFOOD depuis l'écran d'accueil.";
     return;
   }
   if(deferred){
@@ -458,7 +458,7 @@ window.addEventListener("beforeinstallprompt",e=>{
   document.getElementById("installBtn").textContent="Installer sur mon écran d'accueil";
 });
 if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone){
-  document.getElementById("installSteps").innerHTML="<b>Déjà installée :</b> vous êtes dans Go Food depuis l'écran d'accueil.";
+  document.getElementById("installSteps").innerHTML="<b>Déjà installée :</b> vous êtes dans GOFOOD depuis l'écran d'accueil.";
 }
 const startScreen=location.hash.slice(1);
 if(["menu","cart","track"].includes(startScreen)) show(startScreen,false);
