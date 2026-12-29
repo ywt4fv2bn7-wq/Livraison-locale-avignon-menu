@@ -1,7 +1,5 @@
-const CACHE = "lla-app-test-v6-icone-h-png";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg",
-  "./icon-h-180-v6.png", "./icon-h-192-v6.png", "./icon-h-512-v6.png",
-  "./icon-h-maskable-512-v6.png"];
+const CACHE = "lla-app-test-v7-icone-h-proxy";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

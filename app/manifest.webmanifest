@@ -17,19 +17,19 @@
       "purpose": "any"
     },
     {
-      "src": "icon-h-192-v6.png",
+      "src": "https://ui-avatars.com/api/?name=H&size=192&background=0057c4&color=ffffff&bold=true&format=png&v=7",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-h-512-v6.png",
+      "src": "https://ui-avatars.com/api/?name=H&size=512&background=0057c4&color=ffffff&bold=true&format=png&v=7",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-h-maskable-512-v6.png",
+      "src": "https://ui-avatars.com/api/?name=H&size=512&background=002591&color=ffffff&bold=true&format=png&font-size=0.35&v=7",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
