@@ -1,1 +1,38 @@
-{"background_color":"#eef4ff","description":"Commandez en direct chez vos commerçants du coin, on livre. Test visuel.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"fr","name":"Livraison Locale Avignon","orientation":"portrait","scope":"./","short_name":"Livraison Locale","start_url":"./","theme_color":"#1457d9"}
+{
+  "name": "Livraison Locale Avignon",
+  "short_name": "Livraison Locale",
+  "description": "Commandez en direct chez vos commerçants du coin, on livre. Test visuel.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1457d9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

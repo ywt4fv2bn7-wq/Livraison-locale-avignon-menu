@@ -4,100 +4,189 @@
 <title>Livraison Locale Avignon — test</title>
 <meta name="theme-color" content="#1457d9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png" sizes="180x180">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Livraison Locale">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;background:#eef4ff;color:#10233f}
-.wrap{max-width:520px;margin:0 auto;padding:0 16px 110px}
-header{background:linear-gradient(160deg,#1457d9,#0b3d99);color:#fff;border-radius:0 0 28px 28px;padding:22px 18px 20px;position:relative;overflow:hidden}
-header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px);background-size:26px 26px;opacity:.5}
-header>*{position:relative}.brand{display:flex;gap:14px;align-items:center}
-.brand img{width:62px;height:62px;border-radius:16px;background:#fff}
-h1{font-size:23px;margin:0;line-height:1.15}.sub{opacity:.92;margin-top:4px;font-size:14px}
-.test{display:inline-block;background:#ffd84d;color:#5b4300;font-weight:700;border-radius:999px;padding:3px 10px;font-size:12px;margin-top:10px}
-.zones{display:flex;gap:8px;margin-top:14px}.zone{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px;text-align:center;font-size:13px}
-.zone b{display:block;font-size:16px}
-h2{font-size:19px;margin:22px 2px 10px}
-.card{background:#fff;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 4px 18px rgba(16,55,120,.08)}
-.shop{display:flex;gap:14px;align-items:center}.avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex:none}
-.mc{background:#ffe9c9}.ex1{background:#dff3e4}.ex2{background:#ffe3ec}
-.shop h3{margin:0;font-size:18px}.shop p{margin:3px 0;color:#5b6b82;font-size:14px}
-.badge{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;vertical-align:middle}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;background:#f6f7f9;color:#101828}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 170px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #e6ebf2}
+.topbar .in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:11px}
+.topbar img{width:42px;height:42px;border-radius:12px}
+.topbar b{font-size:17px;line-height:1.05}.topbar small{display:block;color:#667085;font-size:12px;margin-top:2px}
+.loc{margin-left:auto;background:#eef4ff;color:#0b3d99;border-radius:999px;padding:8px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.hero{margin:16px 0 14px;background:linear-gradient(145deg,#1457d9 0%,#0b3d99 58%,#062b6e 100%);color:#fff;border-radius:28px;padding:24px 20px 20px;position:relative;overflow:hidden;box-shadow:0 18px 38px rgba(11,61,153,.25)}
+.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-95px;top:-120px;background:rgba(255,255,255,.14)}
+.hero:after{content:"🍔 🍕 🥖";position:absolute;right:16px;bottom:12px;font-size:31px;letter-spacing:5px;opacity:.95}
+.hero>*{position:relative}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#bcd6ff}
+.hero h1{font-size:34px;line-height:1.02;margin:8px 0 10px;letter-spacing:-.035em;max-width:390px}
+.hero p{margin:0;color:#e6efff;line-height:1.45;max-width:390px}
+.hero .cta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;max-width:410px}
+.test{display:inline-block;background:#ffd84d;color:#5b4300;font-weight:900;border-radius:999px;padding:5px 10px;font-size:12px;margin-top:14px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 8px 5px 17px;box-shadow:0 8px 26px rgba(16,24,40,.10);border:1px solid #e6ebf2;margin:14px 0 8px}
+.search span{font-size:20px}.search input{border:0!important;margin:0!important;padding:11px 4px!important;box-shadow:none!important;outline:none}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.catbtn{border:0;background:none;min-width:76px;text-align:center;cursor:pointer;color:#101828;font-weight:800;font-size:13px}
+.catbtn i{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 7px;border-radius:50%;font-style:normal;font-size:31px;background:#fff;box-shadow:0 7px 20px rgba(16,24,40,.09);border:1px solid #edf1f6}
+.promo{display:flex;gap:13px;align-items:center;background:#e8f7ee;border:1px solid #bfe8cd;border-radius:22px;padding:16px;margin:12px 0}
+.promo .big{font-size:34px}.promo b{font-size:17px}.promo p{margin:3px 0 0;color:#475467;font-size:14px;line-height:1.4}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 2px 10px}
+.sectionhead h2{font-size:24px;letter-spacing:-.025em;margin:0}.sectionhead span{color:#667085;font-size:13px;text-align:right}
+h2{font-size:24px;letter-spacing:-.025em;margin:24px 2px 10px}
+.card{background:#fff;border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 8px 28px rgba(16,24,40,.07);border:1px solid #edf1f6}
+.shopcard{background:#fff;border-radius:26px;overflow:hidden;margin:14px 0;box-shadow:0 12px 34px rgba(16,24,40,.10);border:1px solid #edf1f6}
+.shopimg{height:178px;position:relative;display:grid;place-items:center;overflow:hidden}
+.shopimg:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.6px);background-size:24px 24px;opacity:.55}
+.shopimg .food{font-size:92px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.22));position:relative}
+.mcimg{background:linear-gradient(140deg,#123f8f,#1457d9 55%,#38b6a5)}
+.pizzaimg{background:linear-gradient(140deg,#7c2d12,#c2410c 55%,#f59e0b)}
+.breadimg{background:linear-gradient(140deg,#713f12,#b45309 55%,#facc15)}
+.imgbadge{position:absolute;left:14px;top:14px;background:#fff;color:#101828;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.timebadge{position:absolute;right:14px;bottom:14px;background:rgba(16,24,40,.88);color:#fff;border-radius:999px;padding:8px 11px;font-size:13px;font-weight:900}
+.shopbody{padding:17px}.shopbody h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.meta span{background:#f2f4f7;border-radius:999px;padding:7px 9px;font-size:13px;font-weight:750;color:#344054}
+.shopbody p{color:#667085;line-height:1.45;margin:8px 0 14px}
+.badge{font-size:11px;font-weight:900;border-radius:999px;padding:4px 8px;vertical-align:middle}
 .real{background:#d9f5e3;color:#116b35}.soon{background:#fff0c2;color:#7a5b00}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
-.blue{background:#1457d9;color:#fff}.green{background:#1faa55;color:#fff}.dark{background:#10233f;color:#fff}.ghost{background:#fff;color:#1457d9;border:2px solid #1457d9}
-.btn:disabled{opacity:.45}.small{font-size:13px;color:#5b6b82}.center{text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;font-size:16px;font-weight:900;cursor:pointer;text-align:center;text-decoration:none}
+.btn.inline{display:inline-block;width:auto;padding:12px 17px}
+.blue{background:#1457d9;color:#fff}.green{background:#12a150;color:#fff}.dark{background:#101828;color:#fff}.white{background:#fff;color:#0b3d99}.ghost{background:#fff;color:#1457d9;border:2px solid #1457d9}
+.btn:disabled{opacity:.45}.small{font-size:13px;color:#667085;line-height:1.45}.center{text-align:center}
 .screen{display:none}.screen.on{display:block}
-.cat{font-weight:800;margin:20px 2px 6px;color:#0b3d99}
-.item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 3px 12px rgba(16,55,120,.06)}
-.item .nm{flex:1}.item .pr{font-weight:700;color:#0b3d99;white-space:nowrap}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#1457d9;color:#fff;font-size:20px;font-weight:700;cursor:pointer}
-.qty button.minus{background:#e3ecfd;color:#1457d9}.qty b{min-width:18px;text-align:center}
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #d7e4fa;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.bar .in{max-width:520px;margin:0 auto}
-input{width:100%;padding:14px;border:2px solid #d7e4fa;border-radius:14px;font-size:16px;margin:6px 0 12px;background:#fff}
-label{font-weight:700;font-size:14px}
-.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e0e9f8}
-.total{font-size:19px;font-weight:800}
-.steps{margin:8px 0}.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;opacity:.35}
-.step.done{opacity:1}.dot{width:34px;height:34px;border-radius:50%;background:#e3ecfd;display:grid;place-items:center;font-size:17px;flex:none}
-.step.done .dot{background:#1faa55;color:#fff}.step b{display:block}.step span{color:#5b6b82;font-size:13px}
-.back{background:none;border:0;color:#1457d9;font-weight:700;font-size:16px;padding:14px 0 0;cursor:pointer}
-.pay{border:2px solid #d7e4fa;border-radius:16px;padding:14px;margin:10px 0;background:#fff;font-size:16px}
-ol{padding-left:22px;line-height:1.65}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.zone{background:#fff;border:1px solid #e6ebf2;border-radius:18px;padding:13px 8px;text-align:center;font-size:12px;color:#667085}
+.zone b{display:block;color:#101828;font-size:17px;margin-bottom:3px}
+.install{background:linear-gradient(145deg,#101828,#173b78);color:#fff;border-radius:26px;padding:20px;margin:18px 0;box-shadow:0 16px 34px rgba(16,24,40,.20)}
+.install h3{margin:0 0 8px;font-size:22px}.install p{color:#dbeafe;line-height:1.5}.install .stepsline{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:13px;line-height:1.55}
+.menuhero{margin:16px 0 12px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(16,24,40,.10)}
+.menuhero .shopimg{height:205px}.menuhero .shopbody{padding:18px}
+.chips{position:sticky;top:63px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:rgba(246,247,249,.94);backdrop-filter:blur(12px);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid #dbe4f0;background:#fff;color:#344054;border-radius:999px;padding:9px 13px;font-weight:850;cursor:pointer}
+.chip.on{background:#101828;color:#fff;border-color:#101828}
+.cat{font-weight:900;font-size:21px;letter-spacing:-.02em;margin:24px 2px 8px;color:#101828;scroll-margin-top:125px}
+.item{display:flex;align-items:center;gap:13px;background:#fff;border-radius:22px;padding:13px;margin:9px 0;box-shadow:0 7px 24px rgba(16,24,40,.06);border:1px solid #edf1f6}
+.thumb{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font-size:39px;flex:none;background:linear-gradient(145deg,#eef4ff,#dff3e4)}
+.item .nm{flex:1;font-weight:850;line-height:1.25}.item .desc{font-weight:500;color:#667085;font-size:13px;margin-top:4px;line-height:1.35}
+.item .pr{font-weight:900;color:#101828;white-space:nowrap;margin-top:7px}
+.qty{display:flex;align-items:center;gap:7px;background:#f2f4f7;border-radius:999px;padding:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#1457d9;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.qty button.minus{background:#fff;color:#1457d9}.qty b{min-width:18px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:72px;z-index:25;padding:0 16px;pointer-events:none}
+.bar .in{max-width:528px;margin:0 auto;pointer-events:auto}.bar .btn{box-shadow:0 16px 34px rgba(11,61,153,.34);padding:17px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:26;background:rgba(255,255,255,.97);border-top:1px solid #e6ebf2;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.bottomnav button{border:0;background:none;color:#667085;font-weight:850;font-size:12px;padding:5px 2px;cursor:pointer}
+.bottomnav button span{display:block;font-size:22px;margin-bottom:2px}.bottomnav button.on{color:#1457d9}
+input{width:100%;padding:15px;border:2px solid #dbe4f0;border-radius:16px;font-size:16px;margin:7px 0 12px;background:#fff}
+label{font-weight:900;font-size:14px}
+.line{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #e0e9f8}
+.total{font-size:20px;font-weight:900}
+.steps{margin:8px 0}.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;opacity:.35}
+.step.done{opacity:1}.dot{width:38px;height:38px;border-radius:50%;background:#e3ecfd;display:grid;place-items:center;font-size:18px;flex:none}
+.step.done .dot{background:#12a150;color:#fff}.step b{display:block}.step span{color:#667085;font-size:13px}
+.back{background:#fff;border:1px solid #e6ebf2;color:#101828;font-weight:900;font-size:15px;padding:10px 14px;border-radius:999px;margin-top:16px;cursor:pointer;box-shadow:0 5px 16px rgba(16,24,40,.06)}
+.pay{display:flex;gap:12px;align-items:center;border:2px solid #e6ebf2;border-radius:20px;padding:16px;margin:10px 0;background:#fff;font-size:16px}
+.pay .payicon{font-size:30px}.pay small{display:block;color:#667085;margin-top:3px;line-height:1.4}
+.checkouthead{margin:18px 2px 4px}.checkouthead h2{margin-bottom:4px}.checkouthead p{color:#667085;margin:0}
+@media(max-width:390px){.hero h1{font-size:30px}.shopimg{height:158px}.thumb{width:64px;height:64px;font-size:34px}.loc{display:none}}
 </style></head><body>
-<header><div class="brand"><img src="icon.svg" alt="">
-<div><h1>Livraison Locale Avignon</h1><div class="sub">Vos commerçants du coin, en direct. On livre 🚗</div></div></div>
-<span class="test">🧪 TEST VISUEL — aucun vrai paiement</span>
-<div class="zones">
-<div class="zone"><b>4,90 €</b>Zone 1 · min 20 €</div>
-<div class="zone"><b>9,90 €</b>Zone 2 · min 35 €</div>
-<div class="zone"><b>14,90 €</b>Zone 3 · min 50 €</div></div></header>
+<div class="topbar"><div class="in"><img src="icon.svg" alt="">
+<div><b>Livraison Locale</b><small>Avignon · en direct</small></div>
+<div class="loc">📍 Avignon et alentours</div></div></div>
 
 <div class="wrap">
 <!-- ACCUEIL -->
 <section id="home" class="screen on">
-<h2>🍔 Commerçants du coin</h2>
-<div class="card"><div class="shop"><div class="avatar mc">🍗</div>
-<div><h3>Mister Chick <span class="badge real">exemple réel</span></h3>
-<p>Le Pontet · burgers, galettes, tacos<br>Prix indicatifs, total confirmé par le commerçant</p></div></div>
-<p><button class="btn blue" onclick="show('menu')">Voir le menu et commander</button></p></div>
-
-<div class="card"><div class="shop"><div class="avatar ex1">🍕</div>
-<div><h3>Pizzeria du Quartier <span class="badge soon">exemple à venir</span></h3>
-<p>Pour visualiser le réseau — pas encore partenaire, aucun accord, pas de menu réel.</p></div></div>
-<p><button class="btn ghost" disabled>Bientôt, si le commerçant dit oui</button></p></div>
-
-<div class="card"><div class="shop"><div class="avatar ex2">🥖</div>
-<div><h3>Boulangerie du Quartier <span class="badge soon">exemple à venir</span></h3>
-<p>Pour visualiser le réseau — pas encore partenaire, aucun accord, pas de menu réel.</p></div></div>
-<p><button class="btn ghost" disabled>Bientôt, si le commerçant dit oui</button></p></div>
-
-<h2>📲 Garder l'icône sur l'écran d'accueil</h2>
-<div class="card">
-<p id="installWrap" style="display:none"><button class="btn dark" id="installBtn">Installer sur mon écran d'accueil</button></p>
-<p><b>iPhone :</b> ouvrez ce lien dans Safari → bouton Partager ⬆️ → « Sur l'écran d'accueil » → Ajouter. L'icône Livraison Locale apparaît comme une application, plein écran.</p>
-<p><b>Android :</b> ouvrez ce lien dans Chrome → menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+<div class="hero">
+<div class="eyebrow">Le local, sans les plateformes</div>
+<h1>Bon à manger, livré par des gens d'ici.</h1>
+<p>Commandez en direct chez vos commerçants. Commission commerçant visée : <b>12 %</b>, contre environ 30 % sur les grandes plateformes.</p>
+<div class="cta">
+<button class="btn white inline" onclick="show('menu')">🍔 Commander</button>
+<button class="btn dark inline" onclick="installHelp()">📲 Ajouter à l'écran d'accueil</button>
 </div>
+<span class="test">🧪 TEST VISUEL — aucun vrai paiement</span>
+</div>
+
+<div class="search"><span>🔎</span><input id="homeSearch" oninput="filterHome()" placeholder="Burger, pizza, boulangerie, tiramisu…"></div>
+<p class="small center" id="searchHint">Recherchez un plat ou un commerçant du coin</p>
+
+<div class="rail" aria-label="Catégories">
+<button class="catbtn" onclick="goCategory('burgers')"><i>🍔</i>Burgers</button>
+<button class="catbtn" onclick="goCategory('pizza')"><i>🍕</i>Pizza</button>
+<button class="catbtn" onclick="goCategory('boulangerie')"><i>🥖</i>Boulangerie</button>
+<button class="catbtn" onclick="goCategory('salades')"><i>🥗</i>Salades</button>
+<button class="catbtn" onclick="goCategory('desserts')"><i>🍰</i>Desserts</button>
+<button class="catbtn" onclick="goCategory('boissons')"><i>🥤</i>Boissons</button>
+<button class="catbtn" onclick="goCategory('tacos')"><i>🌯</i>Tacos</button>
+</div>
+
+<div class="promo"><div class="big">💙</div><div><b>Moins cher, plus local</b>
+<p>Le commerçant garde davantage, le client commande en direct, le livreur est du coin. Prix directs à confirmer par chaque commerçant.</p></div></div>
+
+<div class="sectionhead"><h2>Commerçants du coin</h2><span>Livraison selon<br>votre adresse</span></div>
+
+<article class="shopcard" data-search="mister chick burger poulet galette tacos salade dessert boisson le pontet">
+<div class="shopimg mcimg"><span class="imgbadge">💙 Direct local</span><div class="food">🍗🍔</div><span class="timebadge">25–40 min estimées</span></div>
+<div class="shopbody"><h3>Mister Chick <span class="badge real">exemple réel</span></h3>
+<div class="meta"><span>✨ Nouveau</span><span>📍 Le Pontet</span><span>🚗 dès 4,90 €</span><span>🧺 min dès 20 €</span><span>⭐ Avis à venir</span></div>
+<p>Burgers, galettes, tacos, salades et desserts. Délai en fourchette honnête, confirmé après validation. Prix indicatifs, total exact confirmé par le commerçant.</p>
+<button class="btn blue" onclick="show('menu')">Voir le menu</button></div></article>
+
+<article class="shopcard" id="shop-pizza" data-search="pizza pizzeria quartier exemple">
+<div class="shopimg pizzaimg"><span class="imgbadge">🍕 Exemple à venir</span><div class="food">🍕</div><span class="timebadge">Bientôt, si accord</span></div>
+<div class="shopbody"><h3>Pizzeria du Quartier <span class="badge soon">exemple à venir</span></h3>
+<div class="meta"><span>✨ Pour visualiser</span><span>🚗 selon adresse</span><span>⭐ Aucun avis inventé</span></div>
+<p>Pas encore partenaire, aucun accord, pas de menu réel. Cette carte montre simplement à quoi ressemblera le réseau.</p>
+<button class="btn ghost" disabled>Bientôt, si le commerçant dit oui</button></div></article>
+
+<article class="shopcard" id="shop-boulangerie" data-search="boulangerie pain viennoiserie quartier exemple">
+<div class="shopimg breadimg"><span class="imgbadge">🥖 Exemple à venir</span><div class="food">🥖🥐</div><span class="timebadge">Bientôt, si accord</span></div>
+<div class="shopbody"><h3>Boulangerie du Quartier <span class="badge soon">exemple à venir</span></h3>
+<div class="meta"><span>✨ Pour visualiser</span><span>🚗 selon adresse</span><span>⭐ Aucun avis inventé</span></div>
+<p>Pas encore partenaire, aucun accord, pas de menu réel. Pain et viennoiseries livrés en local, si le commerçant rejoint le réseau.</p>
+<button class="btn ghost" disabled>Bientôt, si le commerçant dit oui</button></div></article>
+
+<div class="sectionhead"><h2>Livraison simple</h2><span>Le prix se calcule<br>avec l'adresse</span></div>
+<div class="zones">
+<div class="zone"><b>4,90 €</b>Zone 1 · min 20 €</div>
+<div class="zone"><b>9,90 €</b>Zone 2 · min 35 €</div>
+<div class="zone"><b>14,90 €</b>Zone 3 · min 50 €</div></div>
+<p class="small center">Vous ne choisissez pas la zone : l'adresse complète décide, automatiquement.</p>
+
+<div class="install" id="installCard">
+<h3>📲 Gardez Livraison Locale sur votre écran d'accueil</h3>
+<p>Comme une application, sans passer par l'App Store. Sur iPhone, l'option peut être rangée dans « En voir plus », c'est normal.</p>
+<p><button class="btn white" id="installBtn" onclick="installHelp()">Ajouter à l'écran d'accueil</button></p>
+<div class="stepsline" id="installSteps">
+<b>iPhone, dans Safari :</b> Partager ⬆️ → <b>En voir plus</b> → <b>Sur l'écran d'accueil</b> → Ajouter.<br>
+<b>Android, dans Chrome :</b> menu ⋮ → <b>Installer l'application</b>.<br>
+<span>Si vous êtes dans WhatsApp, ouvrez d'abord ce lien dans Safari ou Chrome.</span>
+</div></div>
 <p class="center small">Sans application à télécharger · moins cher que les plateformes · le local d'abord</p>
 </section>
 
 <!-- MENU -->
 <section id="menu" class="screen">
 <button class="back" onclick="show('home')">‹ Commerçants</button>
-<h2>🍗 Mister Chick — Le Pontet</h2>
-<p class="small">Choisissez avec + et −, corrigez quand vous voulez. Boissons : canette 33cl ou bouteille 1,5L, format à confirmer sur WhatsApp.</p>
+<div class="menuhero">
+<div class="shopimg mcimg"><span class="imgbadge">💙 Direct local</span><div class="food">🍗🍔</div><span class="timebadge">25–40 min estimées</span></div>
+<div class="shopbody"><h3>Mister Chick — Le Pontet</h3>
+<div class="meta"><span>✨ Nouveau</span><span>🚗 dès 4,90 € selon adresse</span><span>🧺 min dès 20 €</span><span>⭐ Avis à venir</span></div>
+<p>Choisissez avec + et −, corrigez quand vous voulez. Boissons : canette 33cl ou bouteille 1,5L, format à confirmer sur WhatsApp. Prix indicatifs, total exact confirmé par le commerçant.</p></div></div>
+<div class="search"><span>🔎</span><input id="menuSearch" oninput="filterMenu()" placeholder="Rechercher dans le menu Mister Chick"></div>
+<div class="chips" id="catChips"></div>
 <div id="items"></div>
+<p class="small center" id="menuEmpty" style="display:none">Aucun article trouvé. Essayez « burger », « tarte » ou « Pepsi ».</p>
 </section>
 
 <!-- PANIER -->
 <section id="cart" class="screen">
 <button class="back" onclick="show('menu')">‹ Retour au menu</button>
-<h2>🧺 Votre panier</h2>
+<div class="checkouthead"><h2>🧺 Votre commande</h2><p>Vérifiez, ajoutez l'adresse, le prix de livraison se calcule tout seul.</p></div>
 <div class="card" id="cartLines"></div>
 <div class="card">
 <label>Votre adresse complète</label>
@@ -114,19 +203,19 @@ ol{padding-left:22px;line-height:1.65}
 <!-- PAIEMENT DEMO -->
 <section id="pay" class="screen">
 <button class="back" onclick="show('cart')">‹ Retour au panier</button>
-<h2>💳 Paiement par lien — démonstration</h2>
+<div class="checkouthead"><h2>💳 Paiement</h2><p>Lien sécurisé après validation du commerçant. Démonstration, 0 € réel.</p></div>
 <div class="card"><div id="payTotal"></div>
 <p class="small">Dans la vraie version, ce lien arrive par message après validation du commerçant et confirmation du total exact.</p>
-<div class="pay">🍎 <b>Apple Pay</b> — confirmer avec le visage, aucune carte à taper</div>
-<div class="pay">💳 <b>Carte enregistrée</b> •••• 4242 — un appui, avec l'accord du client, gardée chez le prestataire de paiement, jamais chez nous</div>
-<div class="pay">🚗 <b>Ou terminal du livreur</b> — sans contact à la porte, en secours</div>
+<div class="pay"><span class="payicon">🍎</span><div><b>Apple Pay</b><small>Confirmer avec le visage, aucune carte à taper</small></div></div>
+<div class="pay"><span class="payicon">💳</span><div><b>Carte enregistrée •••• 4242</b><small>Un appui, avec l'accord du client, gardée chez le prestataire de paiement, jamais chez nous</small></div></div>
+<div class="pay"><span class="payicon">🚗</span><div><b>Terminal du livreur</b><small>Sans contact à la porte, en secours</small></div></div>
 <p><button class="btn dark" onclick="payDemo()">Payer — démonstration, 0 € réel</button></p>
 <p class="center small">🧪 Test visuel : aucun vrai paiement, aucune carte demandée.</p></div>
 </section>
 
 <!-- SUIVI -->
 <section id="track" class="screen">
-<h2>🛵 Suivi de la commande — démonstration</h2>
+<div class="checkouthead"><h2>🛵 Votre commande arrive</h2><p>Suivi en démonstration, délai annoncé en fourchette honnête.</p></div>
 <div class="card"><div class="steps" id="steps">
 <div class="step"><div class="dot">🧾</div><div><b>Commande reçue</b><span>Le ticket part chez le commerçant</span></div></div>
 <div class="step"><div class="dot">👨‍🍳</div><div><b>En préparation</b><span>Le commerçant a validé, délai annoncé en fourchette honnête</span></div></div>
@@ -137,6 +226,13 @@ ol{padding-left:22px;line-height:1.65}
 <p><button class="btn ghost" onclick="show('home')">Retour à l'accueil</button></p></div>
 </section>
 </div>
+
+<nav class="bottomnav"><div class="in">
+<button data-nav="home" class="on" onclick="show('home')"><span>🏠</span>Accueil</button>
+<button data-nav="menu" onclick="show('menu')"><span>🔎</span>Menu</button>
+<button data-nav="cart" onclick="show('cart')"><span>🧺</span>Panier</button>
+<button data-nav="track" onclick="show('track')"><span>🛵</span>Suivi</button>
+</div></nav>
 
 <div class="bar" id="bar" style="display:none"><div class="in">
 <button class="btn blue" id="barBtn" onclick="show('cart')"></button></div></div>
@@ -154,7 +250,81 @@ function show(id){
       ? '<div class="line"><span>🚗 Livraison</span><span>'+eur(st.zone.fee)+'</span></div>'+
         '<div class="line total"><span>Total estimé</span><span>'+eur(grandTotal())+'</span></div>'
       : '<p>🤔 Adresse à vérifier sur WhatsApp avant paiement.</p>';}
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on", b.dataset.nav===id));
   updateBar(id);
+}
+function normSearch(v){return normAddr(v)}
+function filterHome(){
+  const q=normSearch(document.getElementById("homeSearch").value);
+  let visible=0;
+  document.querySelectorAll(".shopcard").forEach(card=>{
+    const ok=!q || normSearch(card.dataset.search+" "+card.textContent).includes(q);
+    card.style.display=ok?"block":"none"; if(ok) visible++;
+  });
+  const itemHit=q && MENU.some(c=>c.items.some(i=>normSearch(i.n+" "+c.nom).includes(q)));
+  document.getElementById("searchHint").textContent = !q
+    ? "Recherchez un plat ou un commerçant du coin"
+    : itemHit ? "Plat trouvé chez Mister Chick : touchez Menu en bas pour le voir."
+    : visible ? visible+" commerçant"+(visible>1?"s":"")+" trouvé"+(visible>1?"s":"")
+    : "Rien trouvé pour l'instant, essayez burger, pizza ou boulangerie.";
+  if(itemHit) document.getElementById("menuSearch").value=document.getElementById("homeSearch").value;
+}
+function goCategory(kind){
+  if(kind==="pizza" || kind==="boulangerie"){
+    show("home");
+    setTimeout(()=>document.getElementById("shop-"+kind).scrollIntoView({behavior:"smooth",block:"center"}),60);
+    return;
+  }
+  const words={burgers:"burger",salades:"salade",desserts:"dessert",boissons:"boisson",tacos:"tacos"};
+  show("menu");
+  document.getElementById("menuSearch").value=words[kind]||"";
+  filterMenu();
+}
+function filterMenu(){
+  const q=normSearch(document.getElementById("menuSearch").value);
+  let visible=0;
+  document.querySelectorAll("#items .cat").forEach(h=>{
+    let any=false, el=h.nextElementSibling;
+    while(el && !el.classList.contains("cat")){
+      const ok=!q || normSearch(el.dataset.search).includes(q);
+      el.style.display=ok?"flex":"none"; if(ok){any=true;visible++;}
+      el=el.nextElementSibling;
+    }
+    h.style.display=any?"block":"none";
+  });
+  document.getElementById("menuEmpty").style.display=visible?"none":"block";
+}
+function thumbFor(cat,name){
+  const t=normSearch(cat+" "+name);
+  if(t.includes("pizza")) return "🍕";
+  if(t.includes("boisson")||t.includes("pepsi")||t.includes("evian")) return "🥤";
+  if(t.includes("dessert")||t.includes("tiramisu")||t.includes("tarte")) return "🍰";
+  if(t.includes("salade")) return "🥗";
+  if(t.includes("tacos")) return "🌯";
+  if(t.includes("frites")||t.includes("accompagnement")) return "🍟";
+  if(t.includes("galette")||t.includes("roll")) return "🫓";
+  if(t.includes("chicken")||t.includes("poulet")) return "🍗";
+  if(t.includes("burger")) return "🍔";
+  return "🍽️";
+}
+async function installHelp(){
+  if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone){
+    document.getElementById("installSteps").innerHTML="<b>✅ Déjà installée :</b> vous êtes dans Livraison Locale depuis l'écran d'accueil.";
+    return;
+  }
+  if(deferred){
+    deferred.prompt();
+    await deferred.userChoice;
+    deferred=null;
+    return;
+  }
+  show("home");
+  setTimeout(()=>{
+    const card=document.getElementById("installCard");
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    card.style.outline="4px solid #ffd84d";
+    setTimeout(()=>card.style.outline="",1800);
+  },60);
 }
 function cartCount(){let n=0;cart.forEach(q=>n+=q);return n}
 function cartTotal(){let t=0;MENU.forEach(c=>c.items.forEach(i=>t+=(cart.get(i.n)||0)*i.p));return t}
@@ -211,13 +381,23 @@ function setQty(name,delta){
   if(document.getElementById("cart").classList.contains("on")) renderCart();
 }
 const itemsEl=document.getElementById("items");
-MENU.forEach(c=>{
-  const h=document.createElement("div");h.className="cat";h.textContent=c.nom;itemsEl.appendChild(h);
+const chipsEl=document.getElementById("catChips");
+MENU.forEach((c,ci)=>{
+  const chip=document.createElement("button");chip.className="chip"+(ci===0?" on":"");chip.textContent=c.nom;
+  chip.onclick=()=>{
+    document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===chip));
+    document.getElementById("menuSearch").value=""; filterMenu();
+    document.getElementById("cat-"+ci).scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  chipsEl.appendChild(chip);
+  const h=document.createElement("div");h.className="cat";h.id="cat-"+ci;h.textContent=c.nom;itemsEl.appendChild(h);
   c.items.forEach(i=>{
-    const d=document.createElement("div");d.className="item";
-    d.innerHTML='<div class="nm"></div><div class="pr">'+eur(i.p)+'</div>'+
+    const d=document.createElement("div");d.className="item";d.dataset.search=i.n+" "+c.nom;
+    d.innerHTML='<div class="thumb"></div><div class="nm"><span class="title"></span><div class="desc"></div><div class="pr">'+eur(i.p)+'</div></div>'+
       '<div class="qty"><button class="minus" aria-label="retirer">−</button><b data-q="">0</b><button aria-label="ajouter">+</button></div>';
-    d.querySelector(".nm").textContent=i.n;
+    d.querySelector(".thumb").textContent=thumbFor(c.nom,i.n);
+    d.querySelector(".title").textContent=i.n;
+    d.querySelector(".desc").textContent=c.nom+" · prix indicatif";
     d.querySelector("b").dataset.q=i.n;
     const [minus,plus]=d.querySelectorAll("button");
     minus.onclick=()=>setQty(i.n,-1); plus.onclick=()=>setQty(i.n,1);
@@ -268,11 +448,15 @@ function advance(){ if(step<3) step++; paintSteps(); }
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{
   e.preventDefault(); deferred=e;
-  document.getElementById("installWrap").style.display="block";
+  document.getElementById("installBtn").textContent="📲 Installer sur mon écran d'accueil";
 });
-document.getElementById("installBtn").onclick=async()=>{
-  if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null;
-  document.getElementById("installWrap").style.display="none";
-};
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone){
+  document.getElementById("installSteps").innerHTML="<b>✅ Déjà installée :</b> vous êtes dans Livraison Locale depuis l'écran d'accueil.";
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{
+    const link=document.querySelector('link[rel="apple-touch-icon"]');
+    if(link) link.href="icon-180.png?v=3";
+  }).catch(()=>{});
+}
 </script></body></html>
