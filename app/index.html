@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Livraison Locale Avignon — test</title>
+<meta name="theme-color" content="#1457d9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Livraison Locale">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;background:#eef4ff;color:#10233f}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 110px}
+header{background:linear-gradient(160deg,#1457d9,#0b3d99);color:#fff;border-radius:0 0 28px 28px;padding:22px 18px 20px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px);background-size:26px 26px;opacity:.5}
+header>*{position:relative}.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:62px;height:62px;border-radius:16px;background:#fff}
+h1{font-size:23px;margin:0;line-height:1.15}.sub{opacity:.92;margin-top:4px;font-size:14px}
+.test{display:inline-block;background:#ffd84d;color:#5b4300;font-weight:700;border-radius:999px;padding:3px 10px;font-size:12px;margin-top:10px}
+.zones{display:flex;gap:8px;margin-top:14px}.zone{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px;text-align:center;font-size:13px}
+.zone b{display:block;font-size:16px}
+h2{font-size:19px;margin:22px 2px 10px}
+.card{background:#fff;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 4px 18px rgba(16,55,120,.08)}
+.shop{display:flex;gap:14px;align-items:center}.avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex:none}
+.mc{background:#ffe9c9}.ex1{background:#dff3e4}.ex2{background:#ffe3ec}
+.shop h3{margin:0;font-size:18px}.shop p{margin:3px 0;color:#5b6b82;font-size:14px}
+.badge{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.real{background:#d9f5e3;color:#116b35}.soon{background:#fff0c2;color:#7a5b00}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.blue{background:#1457d9;color:#fff}.green{background:#1faa55;color:#fff}.dark{background:#10233f;color:#fff}.ghost{background:#fff;color:#1457d9;border:2px solid #1457d9}
+.btn:disabled{opacity:.45}.small{font-size:13px;color:#5b6b82}.center{text-align:center}
+.screen{display:none}.screen.on{display:block}
+.cat{font-weight:800;margin:20px 2px 6px;color:#0b3d99}
+.item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 3px 12px rgba(16,55,120,.06)}
+.item .nm{flex:1}.item .pr{font-weight:700;color:#0b3d99;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#1457d9;color:#fff;font-size:20px;font-weight:700;cursor:pointer}
+.qty button.minus{background:#e3ecfd;color:#1457d9}.qty b{min-width:18px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #d7e4fa;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:520px;margin:0 auto}
+input,select{width:100%;padding:14px;border:2px solid #d7e4fa;border-radius:14px;font-size:16px;margin:6px 0 12px;background:#fff}
+label{font-weight:700;font-size:14px}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e0e9f8}
+.total{font-size:19px;font-weight:800}
+.steps{margin:8px 0}.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;opacity:.35}
+.step.done{opacity:1}.dot{width:34px;height:34px;border-radius:50%;background:#e3ecfd;display:grid;place-items:center;font-size:17px;flex:none}
+.step.done .dot{background:#1faa55;color:#fff}.step b{display:block}.step span{color:#5b6b82;font-size:13px}
+.back{background:none;border:0;color:#1457d9;font-weight:700;font-size:16px;padding:14px 0 0;cursor:pointer}
+.pay{border:2px solid #d7e4fa;border-radius:16px;padding:14px;margin:10px 0;background:#fff;font-size:16px}
+ol{padding-left:22px;line-height:1.65}
+</style></head><body>
+<header><div class="brand"><img src="icon.svg" alt="">
+<div><h1>Livraison Locale Avignon</h1><div class="sub">Vos commerçants du coin, en direct. On livre 🚗</div></div></div>
+<span class="test">🧪 TEST VISUEL — aucun vrai paiement</span>
+<div class="zones">
+<div class="zone"><b>4,90 €</b>Zone 1 · min 20 €</div>
+<div class="zone"><b>9,90 €</b>Zone 2 · min 35 €</div>
+<div class="zone"><b>14,90 €</b>Zone 3 · min 50 €</div></div></header>
+
+<div class="wrap">
+<!-- ACCUEIL -->
+<section id="home" class="screen on">
+<h2>🍔 Commerçants du coin</h2>
+<div class="card"><div class="shop"><div class="avatar mc">🍗</div>
+<div><h3>Mister Chick <span class="badge real">exemple réel</span></h3>
+<p>Le Pontet · burgers, galettes, tacos<br>Prix indicatifs, total confirmé par le commerçant</p></div></div>
+<p><button class="btn blue" onclick="show('menu')">Voir le menu et commander</button></p></div>
+
+<div class="card"><div class="shop"><div class="avatar ex1">🍕</div>
+<div><h3>Pizzeria du Quartier <span class="badge soon">exemple à venir</span></h3>
+<p>Pour visualiser le réseau — pas encore partenaire, aucun accord, pas de menu réel.</p></div></div>
+<p><button class="btn ghost" disabled>Bientôt, si le commerçant dit oui</button></p></div>
+
+<div class="card"><div class="shop"><div class="avatar ex2">🥖</div>
+<div><h3>Boulangerie &amp; douceurs <span class="badge soon">exemple à venir</span></h3>
+<p>Pour visualiser le réseau — pas encore partenaire, aucun accord, pas de menu réel.</p></div></div>
+<p><button class="btn ghost" disabled>Bientôt, si le commerçant dit oui</button></p></div>
+
+<h2>📲 Garder l'icône sur l'écran d'accueil</h2>
+<div class="card">
+<p id="installWrap" style="display:none"><button class="btn dark" id="installBtn">Installer sur mon écran d'accueil</button></p>
+<p><b>iPhone :</b> ouvrez ce lien dans Safari → bouton Partager ⬆️ → « Sur l'écran d'accueil » → Ajouter. L'icône Livraison Locale apparaît comme une application, plein écran.</p>
+<p><b>Android :</b> ouvrez ce lien dans Chrome → menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+</div>
+<p class="center small">Sans application à télécharger · moins cher que les plateformes · le local d'abord</p>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="screen">
+<button class="back" onclick="show('home')">‹ Commerçants</button>
+<h2>🍗 Mister Chick — Le Pontet</h2>
+<p class="small">Choisissez avec + et −, corrigez quand vous voulez. Boissons : canette 33cl ou bouteille 1,5L, format à confirmer sur WhatsApp.</p>
+<div id="items"></div>
+</section>
+
+<!-- PANIER -->
+<section id="cart" class="screen">
+<button class="back" onclick="show('menu')">‹ Retour au menu</button>
+<h2>🧺 Votre panier</h2>
+<div class="card" id="cartLines"></div>
+<div class="card">
+<label>Votre adresse de livraison</label>
+<input id="addr" placeholder="Ex : 12 rue des Oliviers, 84130 Le Pontet">
+<label>Votre zone</label>
+<select id="zone" onchange="renderCart()">
+<option value="4.90|20">Zone 1 — livraison 4,90 € · minimum 20 €</option>
+<option value="9.90|35">Zone 2 — livraison 9,90 € · minimum 35 €</option>
+<option value="14.90|50">Zone 3 — livraison 14,90 € · minimum 50 €</option></select>
+<div id="totals"></div>
+<p class="small">Total estimé. Le commerçant confirme le total exact avant préparation.</p>
+</div>
+<p><button class="btn green" id="waBtn" onclick="orderWhatsApp()">💬 Commander sur WhatsApp</button></p>
+<p><button class="btn dark" id="payBtn" onclick="show('pay')">Payer par lien — démonstration</button></p>
+<p class="center small">Le bouton WhatsApp envoie la vraie commande préremplie, comme aujourd'hui.<br>Le paiement ci-dessous est une maquette, aucun argent ne bouge.</p>
+</section>
+
+<!-- PAIEMENT DEMO -->
+<section id="pay" class="screen">
+<button class="back" onclick="show('cart')">‹ Retour au panier</button>
+<h2>💳 Paiement par lien — démonstration</h2>
+<div class="card"><div id="payTotal"></div>
+<p class="small">Dans la vraie version, ce lien arrive par message après validation du commerçant et confirmation du total exact.</p>
+<div class="pay">🍎 <b>Apple Pay</b> — confirmer avec le visage, aucune carte à taper</div>
+<div class="pay">💳 <b>Carte enregistrée</b> •••• 4242 — un appui, avec l'accord du client, gardée chez le prestataire de paiement, jamais chez nous</div>
+<div class="pay">🚗 <b>Ou terminal du livreur</b> — sans contact à la porte, en secours</div>
+<p><button class="btn dark" onclick="payDemo()">Payer — démonstration, 0 € réel</button></p>
+<p class="center small">🧪 Test visuel : aucun vrai paiement, aucune carte demandée.</p></div>
+</section>
+
+<!-- SUIVI -->
+<section id="track" class="screen">
+<h2>🛵 Suivi de la commande — démonstration</h2>
+<div class="card"><div class="steps" id="steps">
+<div class="step"><div class="dot">🧾</div><div><b>Commande reçue</b><span>Le ticket part chez le commerçant</span></div></div>
+<div class="step"><div class="dot">👨‍🍳</div><div><b>En préparation</b><span>Le commerçant a validé, délai annoncé en fourchette honnête</span></div></div>
+<div class="step"><div class="dot">🚗</div><div><b>En livraison</b><span>Le livreur a récupéré la commande</span></div></div>
+<div class="step"><div class="dot">✅</div><div><b>Livrée</b><span>Bon appétit !</span></div></div>
+</div>
+<p><button class="btn blue" onclick="advance()">▶️ Faire avancer la démo</button></p>
+<p><button class="btn ghost" onclick="show('home')">Retour à l'accueil</button></p></div>
+</section>
+</div>
+
+<div class="bar" id="bar" style="display:none"><div class="in">
+<button class="btn blue" id="barBtn" onclick="show('cart')"></button></div></div>
+
+<script>
+const MENU = [{"nom": "Menus Chicken Box", "items": [{"n": "Menu Chicken Box L", "p": 16.8}]}, {"nom": "Menus Roll's", "items": [{"n": "Menu Galette Chicken L", "p": 12.75}, {"n": "Menu Galette Spicy Beef ou Chicken L", "p": 14.15}, {"n": "Menu Spécial Galette L", "p": 14.15}, {"n": "Menu la Roll's Gratinée L", "p": 14.15}, {"n": "Menu la Roll's Boursin L", "p": 14.15}]}, {"nom": "Menus Beef Burgers", "items": [{"n": "Menu Burger Cheese Beef L", "p": 10.9}, {"n": "Menu Burger Double Cheese Beef L", "p": 12.0}, {"n": "Menu Burger Oriental Beef L", "p": 12.8}, {"n": "Menu Burger Crousty Beef L", "p": 12.8}, {"n": "Menu Burger le Terrible L", "p": 15.3}]}, {"nom": "Menus Chicken Burgers", "items": [{"n": "Menu Burger Chicken L", "p": 12.72}, {"n": "Menu Burger Chicken Crousty L", "p": 14.15}, {"n": "Menu Burger Chicken Oriental L", "p": 14.15}]}, {"nom": "Menus Salades", "items": [{"n": "Menu Salade César", "p": 14.15}, {"n": "Menu Salade Chèvre", "p": 14.15}]}, {"nom": "Beef Burgers", "items": [{"n": "Burger Cheese Beef", "p": 4.15}, {"n": "Burger Double Cheese Beef", "p": 8.45}, {"n": "Burger Oriental Beef", "p": 9.86}, {"n": "Burger Crousty Beef", "p": 9.86}, {"n": "Burger le Terrible", "p": 11.3}]}, {"nom": "Roll's", "items": [{"n": "Galette Chicken", "p": 9.45}, {"n": "Galette Spicy Beef ou Chicken", "p": 11.86}, {"n": "Spécial Galette", "p": 11.86}, {"n": "Le Roll's Gratinée", "p": 11.86}, {"n": "La Roll's Boursin", "p": 11.86}]}, {"nom": "Salades", "items": [{"n": "Salade César", "p": 12.46}]}, {"nom": "Chicken Family", "items": [{"n": "Chicken Family Mix", "p": 45.37}, {"n": "Chicken Mix", "p": 38.9}, {"n": "Tenders Family", "p": 38.87}, {"n": "Chicken Family", "p": 33.7}]}, {"nom": "Chicken Box", "items": [{"n": "Chicken Box", "p": 13.1}]}, {"nom": "Chicken Burgers", "items": [{"n": "Burger Chicken Crousty", "p": 9.86}, {"n": "Burger Chicken Oriental", "p": 9.86}, {"n": "Burger Chicken", "p": 9.86}]}, {"nom": "Assiettes", "items": [{"n": "Assiette Poulet", "p": 21.0}]}, {"nom": "Accompagnements", "items": [{"n": "Frites", "p": 2.8}, {"n": "Bouchées Camembert", "p": 5.46}, {"n": "Jalapeños", "p": 5.46}]}, {"nom": "Menus", "items": [{"n": "Menu Enfant", "p": 8.26}, {"n": "Menu Éco", "p": 7.6}]}, {"nom": "Desserts", "items": [{"n": "Tiramisu Fraise", "p": 4.95}, {"n": "Tarte au Daim", "p": 4.2}, {"n": "Pom'potes", "p": 2.1}, {"n": "Tiramisu Caramel Spéculoos", "p": 4.95}, {"n": "Tiramisu Oreo", "p": 4.95}, {"n": "Tiramisu Dubaï Chocolat", "p": 4.95}]}, {"nom": "Boissons", "items": [{"n": "7 Up", "p": 1.95}, {"n": "Orangina", "p": 1.95}, {"n": "Oasis", "p": 1.95}, {"n": "Lipton Ice Tea", "p": 1.95}, {"n": "Pepsi", "p": 1.95}, {"n": "Pepsi Max", "p": 1.95}, {"n": "Evian", "p": 1.95}, {"n": "Badoit", "p": 1.95}]}, {"nom": "Tacos", "items": [{"n": "Tacos Steak", "p": 11.3}, {"n": "Tacos Poulet", "p": 11.3}]}, {"nom": "Menus Tacos", "items": [{"n": "Menu Tacos Steak", "p": 13.3}, {"n": "Menu Tacos Poulet", "p": 13.3}]}];
+const cart = new Map();
+const eur = v => v.toFixed(2).replace(".", ",") + " €";
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
+  window.scrollTo(0,0);
+  if(id==="cart") renderCart();
+  if(id==="pay") document.getElementById("payTotal").innerHTML =
+    '<div class="line total"><span>Total estimé</span><span>'+eur(grandTotal())+'</span></div>';
+  updateBar(id);
+}
+function cartCount(){let n=0;cart.forEach(q=>n+=q);return n}
+function cartTotal(){let t=0;MENU.forEach(c=>c.items.forEach(i=>t+=(cart.get(i.n)||0)*i.p));return t}
+function zoneParts(){const [f,m]=document.getElementById("zone").value.split("|");return[parseFloat(f),parseFloat(m)]}
+function grandTotal(){return cartTotal()+zoneParts()[0]}
+function updateBar(screen){
+  const bar=document.getElementById("bar");
+  const showBar = cartCount()>0 && (screen==="menu"||screen==="home");
+  bar.style.display = showBar ? "block" : "none";
+  if(showBar) document.getElementById("barBtn").textContent =
+    "🧺 Voir le panier · "+cartCount()+" article"+(cartCount()>1?"s":"")+" · "+eur(cartTotal());
+}
+function setQty(name,delta){
+  const q=Math.max(0,(cart.get(name)||0)+delta);
+  if(q===0) cart.delete(name); else cart.set(name,q);
+  document.querySelectorAll("[data-q]").forEach(el=>{ if(el.dataset.q===name) el.textContent=q; });
+  updateBar(document.querySelector(".screen.on").id);
+  if(document.getElementById("cart").classList.contains("on")) renderCart();
+}
+const itemsEl=document.getElementById("items");
+MENU.forEach(c=>{
+  const h=document.createElement("div");h.className="cat";h.textContent=c.nom;itemsEl.appendChild(h);
+  c.items.forEach(i=>{
+    const d=document.createElement("div");d.className="item";
+    d.innerHTML='<div class="nm"></div><div class="pr">'+eur(i.p)+'</div>'+
+      '<div class="qty"><button class="minus" aria-label="retirer">−</button><b data-q="">0</b><button aria-label="ajouter">+</button></div>';
+    d.querySelector(".nm").textContent=i.n;
+    d.querySelector("b").dataset.q=i.n;
+    const [minus,plus]=d.querySelectorAll("button");
+    minus.onclick=()=>setQty(i.n,-1); plus.onclick=()=>setQty(i.n,1);
+    itemsEl.appendChild(d);
+  });
+});
+function renderCart(){
+  const box=document.getElementById("cartLines"); box.innerHTML="";
+  if(cartCount()===0){box.innerHTML='<p class="center">Panier vide — choisissez vos articles au menu 🍔</p>';}
+  MENU.forEach(c=>c.items.forEach(i=>{
+    const q=cart.get(i.n)||0; if(!q) return;
+    const d=document.createElement("div");d.className="line";
+    d.innerHTML="<span></span><span>"+eur(q*i.p)+"</span>";
+    d.firstChild.textContent=q+" × "+i.n; box.appendChild(d);
+  }));
+  const [fee,min]=zoneParts(), sub=cartTotal(), miss=Math.max(0,min-sub);
+  document.getElementById("totals").innerHTML =
+    '<div class="line"><span>Articles</span><span>'+eur(sub)+'</span></div>'+
+    '<div class="line"><span>🚗 Livraison</span><span>'+eur(fee)+'</span></div>'+
+    '<div class="line total"><span>Total estimé</span><span>'+eur(sub+fee)+'</span></div>'+
+    (miss>0 && sub>0 ? '<p class="small">Il manque '+eur(miss)+' pour le minimum de cette zone ('+eur(min)+').</p>' : "");
+  document.getElementById("waBtn").disabled = cartCount()===0;
+  document.getElementById("payBtn").disabled = cartCount()===0;
+}
+function orderWhatsApp(){
+  const lines=[]; MENU.forEach(c=>c.items.forEach(i=>{const q=cart.get(i.n)||0; if(q) lines.push(q+" x "+i.n);}));
+  const addr=document.getElementById("addr").value.trim();
+  let msg="Bonjour, je veux commander chez Mister Chick : "+lines.join(", ");
+  if(addr) msg+=". Adresse : "+addr;
+  window.open("https://wa.me/33754040756?text="+encodeURIComponent(msg),"_blank");
+}
+let step=0;
+function payDemo(){ step=0; show("track"); paintSteps(); }
+function paintSteps(){
+  document.querySelectorAll("#steps .step").forEach((s,i)=>s.classList.toggle("done", i<=step));
+}
+function advance(){ if(step<3) step++; paintSteps(); }
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferred=e;
+  document.getElementById("installWrap").style.display="block";
+});
+document.getElementById("installBtn").onclick=async()=>{
+  if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null;
+  document.getElementById("installWrap").style.display="none";
+};
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script></body></html>
